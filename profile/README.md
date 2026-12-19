@@ -19,7 +19,7 @@
 <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
 <img src="https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker">
 
-[Platform](#-the-platform) · [How it works](#-how-a-shipment-flows) · [Architecture](#-architecture) · [Repositories](#-repositories) · [Contribute](#-contributing) · [Contact](#-connect-with-us)
+[Platform](#-the-platform) · [How it works](#-how-a-shipment-flows) · [Repositories](#-repositories) · [Contact](#-connect-with-us)
 
 </div>
 
@@ -44,9 +44,8 @@
 | 🛍️ | **Shopify app** | Pull store orders straight into NEXGO |
 
 <div align="center">
-  <img src="assets/login-port.jpg" alt="Seller workspace" width="48%">
-  <img src="assets/admin-login-hub.png" alt="Admin console" width="48%">
-  <br/><sub>Seller workspace (left) and platform admin console (right)</sub>
+  <img src="assets/admin-login.png" alt="NEXGO admin sign in" width="85%">
+  <br/><sub>Platform admin sign in</sub>
 </div>
 
 ## 🧭 How a shipment flows
@@ -62,47 +61,12 @@ flowchart LR
     G --> D
 ```
 
-## 🏗️ Architecture
-
-```mermaid
-flowchart TB
-    subgraph Client
-      S[Seller workspace]
-      AD[Admin workspace]
-    end
-    subgraph Platform
-      W[Next.js web app]
-      API[Fastify API]
-      JOB[Job worker]
-    end
-    DB[(PostgreSQL)]
-    subgraph Couriers
-      AG[Courier aggregators<br/>Shiprocket · Lorrigo]
-    end
-    S --> W
-    AD --> W
-    W --> API
-    API --> DB
-    JOB --> DB
-    API --> AG
-    JOB --> AG
-```
-
-Courier aggregators are pluggable adapters, so adding a new carrier does not touch core booking logic.
-
 ## 🗂️ Repositories
 
 | Repository | Description | Stack |
 |---|---|---|
-| **[nexgo](https://github.com/mynexgo1/Nexgo-main)** | Core platform: seller and admin workspaces, API, worker, Shopify app | Next.js · Fastify · PostgreSQL |
-
-## 🤝 Contributing
-
-1. Fork the repo and create a branch from `main`
-2. Run `npm run lint` and `cd backend && npm run check` before pushing
-3. Open a pull request with a clear description. Every change to `main` needs one review.
-
-Found a bug or have an idea? [Open an issue](https://github.com/mynexgo1/Nexgo-main/issues).
+| **[Nexgo-main](https://github.com/mynexgo1/Nexgo-main)** | Core platform: seller and admin workspaces, API, worker, Shopify app | Next.js · Fastify · PostgreSQL |
+| **[Nexgo-docs](https://github.com/mynexgo1/Nexgo-docs)** | Architecture, code and API documentation (private) | Markdown |
 
 ## 🔗 Connect with us
 
