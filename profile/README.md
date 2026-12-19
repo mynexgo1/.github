@@ -44,8 +44,9 @@
 | 🛍️ | **Shopify app** | Pull store orders straight into NEXGO |
 
 <div align="center">
-  <img src="assets/admin-login.png" alt="NEXGO admin sign in" width="85%">
-  <br/><sub>Platform admin sign in</sub>
+  <img src="assets/seller-login.png" alt="NEXGO seller sign in" width="48%">
+  <img src="assets/admin-login.png" alt="NEXGO admin sign in" width="48%">
+  <br/><sub>Seller workspace sign in (left) and platform admin sign in (right)</sub>
 </div>
 
 ## 🧭 How a shipment flows
